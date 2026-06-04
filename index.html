@@ -294,6 +294,37 @@ footer .copy{color:#5a647e;font-size:.82rem;margin-top:18px}
 .ab.r{background:rgba(239,68,68,.18);color:#ef4444}
 .ab.y{background:rgba(245,158,11,.18);color:#f59e0b}
 
+/* ── Demo toast (bottom-right) ── */
+.toast{
+  position:fixed;right:22px;bottom:22px;z-index:80;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(12,17,32,.92);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:13px;padding:13px 16px;
+  box-shadow:0 14px 44px rgba(0,0,0,.5);
+  transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);
+  max-width:300px;
+}
+.toast.show{transform:translateY(0)}
+.toast .tav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#5a2cff);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.toast .tx{font-size:.84rem;line-height:1.35}
+.toast .tx b{color:var(--cyan)}
+.toast .tx small{color:var(--muted);font-size:.72rem}
+.toast .demo-tag{position:absolute;top:-8px;right:10px;font-size:.58rem;letter-spacing:.5px;background:#f59e0b;color:#0a0e1a;padding:1px 7px;border-radius:20px;font-weight:700}
+
+/* ── Reviews ── */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:24px;position:relative;opacity:0;transform:translateY(28px);transition:.5s}
+.rev.in{opacity:1;transform:translateY(0)}
+.rev .stars{color:#f5b50a;font-size:.95rem;margin-bottom:10px;letter-spacing:2px}
+.rev p{font-size:.92rem;color:var(--text);margin-bottom:16px}
+.rev .who{display:flex;align-items:center;gap:10px}
+.rev .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#5a2cff);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.rev .who b{font-size:.86rem;display:block}
+.rev .who small{color:var(--muted);font-size:.74rem}
+.demo-banner{text-align:center;margin-bottom:30px;font-size:.78rem;color:#f59e0b;letter-spacing:1px;background:rgba(245,158,11,.08);border:1px dashed rgba(245,158,11,.4);border-radius:10px;padding:9px 16px;max-width:420px;margin-inline:auto}
+
+@media(max-width:860px){.rev-grid{grid-template-columns:1fr}.toast{right:12px;bottom:12px;left:12px;max-width:none}}
+
 @media(max-width:860px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .grid{grid-template-columns:1fr}
@@ -317,8 +348,9 @@ footer .copy{color:#5a647e;font-size:.82rem;margin-top:18px}
     <a href="#features">Features</a>
     <a href="#panel">Panel</a>
     <a href="#detections">Detections</a>
+    <a href="#reviews">Reviews</a>
     <a href="#faq">FAQ</a>
-    <a class="nav-cta" href="#download">Download</a>
+    <a class="nav-cta" href="#download">Get Access</a>
   </div>
 </nav>
 
@@ -330,7 +362,7 @@ footer .copy{color:#5a647e;font-size:.82rem;margin-top:18px}
     <h1><span id="title"></span></h1>
     <p class="tagline"><b>The server-side FiveM anticheat that catches what client checks miss.</b> Fast. Relentless. Always watching.</p>
     <div class="hero-btns">
-      <a class="btn btn-primary" href="#download">⬇ Download CypherAC</a>
+      <a class="btn btn-primary" href="#" id="heroDl">💬 Join Discord to Download</a>
       <a class="btn btn-ghost" href="#" id="discordBtn">💬 Join Discord</a>
     </div>
   </header>
@@ -415,6 +447,18 @@ footer .copy{color:#5a647e;font-size:.82rem;margin-top:18px}
     </div>
   </div>
 
+  <section id="reviews">
+    <div class="sec-head">
+      <h2>What people <span>say</span></h2>
+    </div>
+    <div class="demo-banner">⚠ DEMO — sample reviews for layout preview, not real testimonials</div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars">★★★★★</div><p>"Caught two godmoders the first night. The live panel makes spectating super easy."</p><div class="who"><span class="av">JM</span><span><b>Jake M.</b><small>Server Owner · demo</small></span></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Setup took 10 minutes. Strike decay means way fewer false bans than my old AC."</p><div class="who"><span class="av">RK</span><span><b>RoadKing</b><small>Admin · demo</small></span></div></div>
+      <div class="rev"><div class="stars">★★★★☆</div><p>"Solid server-side detection. Devs actually respond on Discord when you report stuff."</p><div class="who"><span class="av">SL</span><span><b>Silva</b><small>Community Lead · demo</small></span></div></div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="sec-head"><h2>Frequently <span>Asked</span></h2></div>
     <div class="faq-item"><div class="faq-q">Does this catch every cheat? <span class="plus">+</span></div><div class="faq-a"><p>No anticheat catches 100% of cheats — anyone who tells you otherwise isn't being honest. Premium paid menus actively work to bypass detection. CypherAC focuses on hard-to-evade server-side checks and catches the large majority of cheaters, especially those using cheats aggressively. Combined with active admins and player reports, it's a strong layer of defense.</p></div></div>
@@ -430,10 +474,10 @@ footer .copy{color:#5a647e;font-size:.82rem;margin-top:18px}
   <section id="download" style="text-align:center">
     <div class="sec-head">
       <h2>Get <span>Started</span></h2>
-      <p>Download the latest build and grab your free key on Discord.</p>
+      <p>Join our Discord to download the latest build and get your free license key.</p>
     </div>
     <div class="hero-btns" style="opacity:1;animation:none">
-      <a class="btn btn-primary" href="#" id="dlBtn">⬇ Download Latest</a>
+      <a class="btn btn-primary" href="#" id="dlBtn">💬 Join Discord to Download</a>
       <a class="btn btn-ghost" href="#" id="keyBtn">🔑 Get Your Key</a>
     </div>
   </section>
@@ -446,6 +490,12 @@ footer .copy{color:#5a647e;font-size:.82rem;margin-top:18px}
   <p>Need a key or support? Join our Discord.</p>
   <div class="copy">© 2026 CypherAC. Created by fixSense.</div>
 </footer>
+
+<div class="toast" id="toast">
+  <span class="demo-tag">DEMO</span>
+  <span class="tav">💬</span>
+  <span class="tx" id="toastTx"></span>
+</div>
 
 <script>
 // ── Title letter-by-letter drop ──
@@ -547,11 +597,31 @@ document.querySelectorAll('.faq-q').forEach(q=>{
 
 // ── Links: set your real URLs here ──
 const DISCORD='https://discord.gg/ZMjcd8CVfp';
-const DOWNLOAD='/CypherAC.zip'; // upload the zip next to this file on Render
 document.getElementById('discordBtn').href=DISCORD;
 document.getElementById('keyBtn').href=DISCORD;
-document.getElementById('dlBtn').href=DOWNLOAD;
-document.getElementById('dlBtn').setAttribute('download','');
+document.getElementById('dlBtn').href=DISCORD;
+document.getElementById('heroDl').href=DISCORD;
+
+// ── Reviews reveal ──
+const revObs=new IntersectionObserver((es)=>{
+  es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*120);revObs.unobserve(e.target);}});
+},{threshold:.2});
+document.querySelectorAll('.rev').forEach(r=>revObs.observe(r));
+
+// ── Demo "someone joined" toast (clearly labeled DEMO) ──
+const names=['Lukas','Mateo','Noah','Emma','Liam','Sofia','Hiro','Ava','Jonas','Marco','Yuki','Diego','Anna','Tom','Ravi'];
+const countries=['🇩🇪 Germany','🇺🇸 USA','🇬🇧 UK','🇫🇷 France','🇧🇷 Brazil','🇨🇿 Czechia','🇵🇱 Poland','🇪🇸 Spain','🇳🇱 Netherlands','🇸🇪 Sweden','🇮🇹 Italy','🇨🇦 Canada'];
+const toast=document.getElementById('toast'),toastTx=document.getElementById('toastTx');
+function showToast(){
+  const n=names[Math.random()*names.length|0];
+  const c=countries[Math.random()*countries.length|0];
+  const min=(Math.random()*12+1|0);
+  toastTx.innerHTML=`<b>${n}</b> just joined the Discord<br><small>${c} · ${min} min ago</small>`;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),4200);
+}
+setTimeout(showToast,3000);
+setInterval(showToast,9000);
 </script>
 
 </body>
